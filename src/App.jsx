@@ -11,6 +11,7 @@ function App() {
     <Router>
       <Navbar />
       <Routes>
+        <Route path="/" element={<Club />} /> {/* Ruta principal */}
         <Route path="/club" element={<Club />} />
         <Route path="/escuela" element={<Escuela />} />
         <Route path="/blog" element={<Blog />} />
@@ -21,6 +22,4 @@ function App() {
 }
 
 export default App;
-
-
 
