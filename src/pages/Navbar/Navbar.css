@@ -1,0 +1,144 @@
+/* ====== NAVBAR GENERAL ====== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,128,0.95);
+  color: #f8f8f8;
+  z-index: 1000;
+  font-family: "Work Sans", sans-serif;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ====== LOGO + TENNIS BALL ====== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo h2 {
+  font-size: 20px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: bold;
+}
+
+.tennis-ball {
+  width: 30px;
+  height: 30px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ====== LINKS ====== */
+.nav-links {
+  display: flex;
+  gap: 35px;
+  justify-content: center;
+}
+
+.nav-links li {
+  list-style: none;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #f8f8f8;
+  font-weight: 500;
+  transition: color 0.3s;
+  font-size: 15px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active-link {
+  color: #ffce54;
+}
+
+/* ====== HAMBURGUESA ====== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.hamburger .bar {
+  width: 25px;
+  height: 3px;
+  background-color: #f8f8f8;
+  transition: all 0.4s ease;
+}
+
+.hamburger.toggle .bar:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.toggle .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.toggle .bar:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0,0,128,0.95);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.4s ease;
+  }
+
+  .nav-links.active {
+    max-height: 400px;
+    opacity: 1;
+  }
+
+  .nav-links li a {
+    padding: 15px 0;
+    font-size: 18px;
+  }
+
+  .logo-center {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* TABLETS */
+@media (max-width: 1024px) {
+  .logo h2 {
+    font-size: 18px;
+  }
+
+  .nav-links li a {
+    font-size: 16px;
+  }
+}

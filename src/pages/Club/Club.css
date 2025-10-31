@@ -1,0 +1,235 @@
+/* ====== CONTENEDOR PRINCIPAL ====== */
+.club-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 70px; /* espacio para navbar */
+}
+
+/* ====== PORTADA COMO FONDO COVER ====== */
+.hero-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  filter: brightness(0.7);
+}
+
+/* ====== CONTENIDO SOBRE PORTADA ====== */
+.club-content {
+  display: flex;
+  justify-content: center; /* centra los elementos dentro del bloque */
+  align-items: center;     /* centra verticalmente si hay varios elementos */
+  gap: 60px;
+  margin: 0;               /* quitar margen izquierdo que desplazaba */
+  padding: 20px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  z-index: 2;
+}
+
+
+/* ====== BLOQUE ADOLESCENTES ====== */
+.club-adolescentes {
+  position: relative; /* necesario para z-index */
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Imagen adolescentes */
+.adolescentes-img {
+  width: 600px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.4s ease;
+}
+
+.adolescentes-img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+/* ====== TEXTO DE LA IMAGEN ====== */
+.par {
+  font-size: 25px;           /* tamaño grande */
+  color: white;              /* blanco sobre portada */
+  font-family: "Lugrasimo", cursive;
+  text-align: center;        /* centrado */
+  margin-top: 15px;          /* separación de la imagen */
+  line-height: 1.5;
+  width: 100%;               /* ocupa todo el contenedor */
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+}
+
+/* ====== TEXTO PRINCIPAL ====== */
+.hero-text, p {
+  color: white;
+  font-family: "Lugrasimo", cursive;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 500px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+p {
+  font-size: 20px;
+}
+
+/* ====== BLOQUES INFERIORES ====== */
+.club-subblocks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.subblock {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.subblock-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  opacity: 0.85;
+  border-radius: 10px;
+  transition: transform 0.3s, opacity 0.3s, box-shadow 0.3s;
+}
+
+.subblock-img:hover {
+  transform: scale(1.05);
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+/* Hover general para imágenes */
+.adolescentes-img:hover,
+.subblock-img:hover {
+  transform: scale(1.05);
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .adolescentes-img {
+    width: 400px;
+    height: 320px;
+  }
+
+  .hero-text {
+    font-size: 13px;
+  }
+}
+
+/* Móvil (vertical y centrado) */
+@media (max-width: 768px) {
+  .club-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .adolescentes-img {
+    width: 80%;
+    max-width: 320px;
+    height: auto;
+  }
+
+  .hero-text {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .club-subblocks {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .subblock {
+    max-width: 100px;
+  }
+
+  .subblock-img {
+    height: 100px;
+  }
+
+  .subblock p {
+    font-size: 11px;
+  }
+
+  .par {
+    font-size: 20px; /* tamaño más pequeño en móvil */
+  }
+}
+
+/* Teléfonos pequeños (400px y menos) */
+@media (max-width: 400px) {
+  .adolescentes-img {
+    width: 240px;
+  }
+
+  .hero-text {
+   font-size: 11px;
+    line-height: 1.4;
+   }
+
+  .subblock-img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .subblock p {
+    font-size: 10px;
+  }
+
+  .par {
+    font-size: 18px;
+  }
+}
+
+/* Pantallas muy pequeñas (380px o menos) */
+@media (max-width: 380px) {
+  .adolescentes-img {
+    width: 220px;
+  }
+
+  .hero-text {
+    font-size: 10px; 
+  }
+
+  .subblock-img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .subblock p {
+    font-size: 9px;
+  }
+
+  .par {
+    font-size: 16px;
+  }
+}

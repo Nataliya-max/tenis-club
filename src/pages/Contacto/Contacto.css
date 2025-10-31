@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+.contacto-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+/* capa oscura con efecto suave */
+.contacto-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+/* tarjeta del formulario */
+.contacto-form-card {
+  position: relative;
+  z-index: 2;
+  width: 42%;
+  margin-top: 50px;
+  max-height: 550px;
+  max-width: 550px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 45px 40px;
+  color: #fff;
+  text-align: center;
+  margin-right: 6%;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contacto-form-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+}
+
+/* título */
+.contacto-title {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* subtítulo */
+.contacto-subtitle {
+  font-size: 15px;
+  margin-bottom: 30px;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+/* formulario */
+.contacto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.form-group {
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #fefefe;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 15px;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* botón */
+.contacto-btn {
+  background: linear-gradient(135deg, #f97316, #fbbf24);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.contacto-btn:hover {
+  background: linear-gradient(135deg, #fb923c, #facc15);
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+/* 🔹 Móviles grandes (hasta 768px) */
+@media (max-width: 768px) {
+  .contacto-container {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-attachment: scroll;
+    padding: 20px 0;
+  }
+
+  .contacto-form-card {
+    width: 85%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 35px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .contacto-title {
+    font-size: 15px;
+  }
+
+  .contacto-subtitle {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 0.95rem;
+    padding: 10px 12px;
+  }
+
+  .contacto-btn {
+    font-size: 1rem;
+    padding: 12px 0;
+  }
+}
+
+/* 🔹 Móviles pequeños (hasta 480px) */
+@media (max-width: 480px) {
+  .contacto-form-card {
+    width: 95%;
+    max-width: 350px;
+    padding: 28px 20px;
+    margin-top: 30px;
+    border-radius: 18px;
+  }
+
+  .contacto-title {
+    font-size: 15px;
+  }
+
+  .contacto-subtitle {
+    font-size: 12px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 0.9rem;
+  }
+
+  .contacto-btn {
+    font-size: 0.95rem;
+    padding: 10px 0;
+  }
+}
